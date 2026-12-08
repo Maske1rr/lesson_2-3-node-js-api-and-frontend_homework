@@ -7,6 +7,10 @@ export interface Loan {
 export interface LoanInput { borrower: string; quantity: number }
 export interface Snapshot { stock: number; loans: Loan[] }
 
+export function countIssued(loans: Loan[]): number {
+  return loans.reduce((sum, loan) => loan.status === 'active' ? sum + loan.quantity : sum, 0)
+}
+
 // Проверка файла готова. Она не заменяет проверку входящего HTTP-запроса.
 export function isLoanArray(value: unknown): value is Loan[] {
   if (!Array.isArray(value)) return false

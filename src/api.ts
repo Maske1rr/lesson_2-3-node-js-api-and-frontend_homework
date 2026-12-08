@@ -15,10 +15,20 @@ export async function request<T>(path: string, options?: RequestInit): Promise<T
 export const getSnapshot = (): Promise<Snapshot> => request('/api/loans')
 
 // А3: реализуйте операции клиента по опубликованному контракту API.
-export async function issue(_input: LoanInput): Promise<Loan> {
-  throw new Error('Отправка выдачи пока не подключена.')
+const JSON_HEADERS = { 'Content-Type': 'application/json' }
+
+export async function issue(input: LoanInput): Promise<Loan> {
+  return request<Loan>('/api/loans', {
+    method: 'POST',
+    headers: JSON_HEADERS,
+    body: JSON.stringify(input),
+  })
 }
-export async function takeBack(_id: string): Promise<Loan> {
-  throw new Error('Запрос возврата пока не подключён.')
+export async function takeBack(id: string): Promise<Loan> {
+  return request<Loan>('/api/loans/' + encodeURIComponent(id), {
+    method: 'PATCH',
+    headers: JSON_HEADERS,
+    body: JSON.stringify({ status: 'returned' }),
+  })
 }
 
